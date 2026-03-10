@@ -8,9 +8,10 @@
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
-    color: #e0e0e0; /* Light text for dark background */
-    background-color: #1a1a2e; /* Deep dark blue/purple background */
+    color: var(--text-color); /* Use CSS variables for theme */
+    background-color: var(--background-color); /* Use CSS variables for theme */
     scroll-behavior: smooth; /* Enable smooth scrolling for anchor links */
+    transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition for theme change */
 }
 
 .container {
@@ -20,26 +21,87 @@ body {
     overflow: hidden; /* To contain floated elements */
 }
 
-/* Navbar - Dynamically rendered */
+/* Theme Variables - Defines color palettes for dark and light modes */
+:root {
+    /* Dark mode (default) */
+    --background-color: #1a1a2e; /* Deep dark blue/purple */
+    --nav-bg-color: #16213e; /* Slightly lighter dark */
+    --section-bg-color: #1a1a2e; /* Consistent section background */
+    --card-bg-color: #16213e; /* Darker cards */
+    --footer-bg-color: #0d1117; /* Very dark footer */
+    --text-color: #e0e0e0; /* Light grey text */
+    --heading-color: #ffffff; /* White for main headings */
+    --primary-color: #9370db; /* Medium Purple - primary accent */
+    --secondary-color: #6a0dad; /* Vibrant Purple - secondary accent/hover */
+    --btn-secondary-bg: #282c34; /* Dark grey for secondary buttons */
+    --btn-secondary-hover-bg: #3a3f4a; /* Slightly lighter dark grey on hover */
+    --skill-tag-bg: #9370db; /* Primary color for skill tags */
+    --tech-stack-bg: #3a3f4a; /* Dark grey for tech stack badges */
+    --light-text-color: #c0c0c0; /* Lighter grey for paragraphs/secondary text */
+
+    /* Light mode */
+    --light-background-color: #f0f2f5; /* Light grey background */
+    --light-nav-bg-color: #ffffff; /* White navbar */
+    --light-section-bg-color: #f8f9fa; /* Very light grey section background */
+    --light-card-bg-color: #ffffff; /* White cards */
+    --light-footer-bg-color: #e9ecef; /* Light footer */
+    --light-text-color: #333; /* Dark text */
+    --light-heading-color: #495057; /* Darker grey for headings */
+    --light-primary-color: #6f42c1; /* A nice purple for light mode */
+    --light-secondary-color: #563d7c; /* Darker purple for light mode */
+    --light-btn-secondary-bg: #e9ecef;
+    --light-btn-secondary-hover-bg: #dee2e6;
+    --light-skill-tag-bg: #6f42c1; /* Primary color for light mode skill tags */
+    --light-tech-stack-bg: #e9ecef;
+    --light-light-text-color: #555; /* Slightly darker grey for paragraphs */
+
+    /* Borders and Radii */
+    --border-radius: 8px; /* General border radius */
+    --card-border-radius: 12px; /* Rounded corners for cards */
+    --btn-border-radius: 8px; /* Rounded corners for buttons */
+    --skill-tag-border-radius: 25px; /* Pill shape for skill tags */
+    --tech-stack-border-radius: 20px; /* Rounded corners for tech stack badges */
+}
+
+/* Apply light mode styles when the 'light-mode' class is present on the body */
+body.light-mode {
+    --background-color: var(--light-background-color);
+    --nav-bg-color: var(--light-nav-bg-color);
+    --section-bg-color: var(--light-section-bg-color);
+    --card-bg-color: var(--light-card-bg-color);
+    --footer-bg-color: var(--light-footer-bg-color);
+    --text-color: var(--light-text-color);
+    --heading-color: var(--light-heading-color);
+    --primary-color: var(--light-primary-color);
+    --secondary-color: var(--light-secondary-color);
+    --btn-secondary-bg: var(--light-btn-secondary-bg);
+    --btn-secondary-hover-bg: var(--light-btn-secondary-hover-bg);
+    --skill-tag-bg: var(--light-skill-tag-bg);
+    --tech-stack-bg: var(--light-tech-stack-bg);
+    --light-text-color: var(--light-light-text-color);
+}
+
+/* Navbar Styling */
 nav {
-    background: #16213e; /* Slightly lighter dark for navbar */
+    background: var(--nav-bg-color);
     padding: 1rem 0;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); /* Darker shadow */
-    position: sticky;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); /* Shadow for depth */
+    position: sticky; /* Keeps navbar at the top */
     top: 0;
-    z-index: 1000;
+    z-index: 1000; /* Ensure navbar is above other content */
+    transition: background-color 0.3s ease; /* Smooth transition for theme change */
 }
 
 nav .container {
     display: flex;
-    justify-content: space-between;
+    justify-content: space-between; /* Space out brand and nav links */
     align-items: center;
 }
 
-nav .nav-brand {
+.nav-brand {
     font-size: 1.5rem;
     font-weight: bold;
-    color: #e0e0e0; /* Light text for brand */
+    color: var(--text-color);
 }
 
 nav ul {
@@ -48,211 +110,196 @@ nav ul {
 }
 
 nav ul li {
-    margin-left: 20px;
+    margin-left: 20px; /* Space between nav items */
 }
 
 nav ul li a {
     text-decoration: none;
-    color: #e0e0e0; /* Light text for links */
+    color: var(--text-color);
     font-weight: bold;
-    transition: color 0.3s ease;
+    transition: color 0.3s ease; /* Smooth color change on hover */
     cursor: pointer; /* Indicate clickability */
 }
 
 nav ul li a:hover {
-    color: #9370db; /* Medium Purple for hover */
+    color: var(--primary-color); /* Highlight on hover */
 }
 
-/* Hero Section - Dynamically rendered */
+/* Hero Section Styling */
 #hero {
-    background: #16213e; /* Dark background */
-    color: #e0e0e0;
-    min-height: 70vh;
+    background-color: var(--section-bg-color);
+    color: var(--text-color);
+    min-height: 70vh; /* Occupy at least 70% of viewport height */
     display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
     padding: 0 20px;
-    opacity: 0; /* Initial state for fade-in */
-    transition: opacity 0.8s ease-out; /* Fade-in transition */
-}
-
-#hero.fade-in {
-    opacity: 1; /* Visible state */
 }
 
 .hero-content h1 {
-    font-size: 3.5rem; /* Larger font for main title */
+    font-size: 3.5rem; /* Large font for main title */
     margin-bottom: 0.5rem;
-    color: #ffffff; /* White for main heading */
+    color: var(--heading-color);
 }
 
 .hero-content .title {
     font-size: 1.7rem; /* Larger subtitle */
     margin-bottom: 1rem;
-    color: #c0c0c0; /* Lighter grey for subtitle */
+    color: var(--light-text-color); /* Lighter grey for subtitle */
 }
 
 .hero-content p {
-    font-size: 1.2rem; /* Larger text */
+    font-size: 1.2rem; /* Larger intro text */
     margin-bottom: 2rem;
 }
 
 .hero-links {
     display: flex;
     justify-content: center;
-    gap: 15px;
+    gap: 15px; /* Space between buttons */
 }
 
+/* Button Styling */
 .btn {
     display: inline-block;
-    background: #9370db; /* Medium Purple for buttons */
+    background: var(--primary-color);
     color: #fff;
-    padding: 0.9rem 1.8rem; /* Larger padding */
+    padding: 0.9rem 1.8rem; /* Generous padding */
     text-decoration: none;
-    border-radius: 8px; /* More rounded */
+    border-radius: var(--btn-border-radius);
     transition: background-color 0.3s ease, transform 0.3s ease;
     border: none;
     cursor: pointer;
-    font-size: 1rem; /* Larger font for buttons */
+    font-size: 1rem; /* Larger font size */
     font-weight: bold;
 }
 
 .btn:hover {
-    background: #6a0dad; /* Vibrant Purple for hover */
-    transform: translateY(-3px); /* Subtle lift effect */
+    background: var(--secondary-color);
+    transform: translateY(-3px); /* Subtle lift effect on hover */
 }
 
 .btn-secondary {
-    background: #282c34; /* Dark grey for secondary button */
-    color: #e0e0e0;
+    background: var(--btn-secondary-bg);
+    color: var(--text-color);
 }
 
 .btn-secondary:hover {
-    background: #3a3f4a; /* Slightly lighter dark grey on hover */
+    background: var(--btn-secondary-hover-bg);
 }
 
-
-/* General Section Styling - Dynamically rendered */
+/* General Section Styling */
 section {
-    padding: 5rem 0; /* More padding */
+    padding: 5rem 0; /* Vertical padding for sections */
     text-align: center;
-    opacity: 0; /* Initial state for fade-in */
-    transition: opacity 0.8s ease-out;
-}
-
-section.fade-in {
-    opacity: 1; /* Visible state */
 }
 
 section h2 {
-    font-size: 3rem; /* Larger section titles */
-    margin-bottom: 2.5rem; /* More margin */
-    color: #9370db; /* Medium Purple for section titles */
+    font-size: 3rem; /* Large section titles */
+    margin-bottom: 2.5rem; /* Space below section title */
+    color: var(--primary-color);
     position: relative;
     display: inline-block;
 }
 
-section h2::after { /* Underline for section titles */
+/* Underline for section titles */
+section h2::after { 
     content: '';
     display: block;
     width: 60px;
     height: 3px;
-    background: #6a0dad; /* Vibrant Purple */
-    margin: 10px auto 0;
+    background: var(--secondary-color);
+    margin: 10px auto 0; /* Center the underline and position it below the title */
     border-radius: 2px;
 }
 
-
-/* About Section - Dynamically rendered */
+/* About Section Styling */
 #about .container {
-    max-width: 900px; /* Wider container for about text */
+    max-width: 900px; /* Wider container for more text */
 }
 
 #about p {
     font-size: 1.2rem; /* Larger paragraph text */
-    color: #c0c0c0; /* Lighter grey for paragraph text */
+    color: var(--light-text-color);
 }
 
-/* Skills Section - Dynamically rendered */
+/* Skills Section Styling */
 #skills {
-    background: #16213e; /* Slightly lighter dark for this section */
+    background-color: var(--section-bg-color);
 }
 
 .skills-categories {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive grid for categories */
-    gap: 30px; /* Space between categories */
+    /* Responsive grid: columns fit based on available space, min 280px width */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 30px; /* Space between grid items */
     max-width: 1000px;
     margin: 0 auto;
-    text-align: left;
+    text-align: left; /* Align text left within category cards */
 }
 
 .skill-category {
-    background: #1a1a2e; /* Darker background for each category */
-    padding: 30px; /* More padding */
-    border-radius: 12px; /* More rounded corners */
-    box-shadow: 0 8px 25px rgba(0,0,0,0.3); /* Stronger shadow */
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: var(--card-bg-color);
+    padding: 30px; /* Ample padding inside category cards */
+    border-radius: var(--card-border-radius);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3); /* Strong shadow for depth */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth hover effects */
 }
 
 .skill-category:hover {
-    transform: translateY(-8px); /* Lift effect */
-    box-shadow: 0 12px 30px rgba(0,0,0,0.4); /* Stronger shadow on hover */
+    transform: translateY(-8px); /* Lift effect on hover */
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4); /* Enhanced shadow on hover */
 }
 
 .skill-category h3 {
     margin-bottom: 15px;
-    color: #ffffff; /* White for category titles */
+    color: var(--heading-color); /* White for category titles */
     font-size: 1.8rem; /* Larger category titles */
-    border-bottom: 3px solid #9370db; /* Medium Purple border */
+    border-bottom: 3px solid var(--primary-color); /* Accent border */
     padding-bottom: 8px;
 }
 
 .skill-items {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: wrap; /* Allow items to wrap to the next line */
     gap: 12px; /* Space between skill tags */
 }
 
 .skill-items span {
-    background: #9370db; /* Medium Purple for skill tags */
+    background: var(--skill-tag-bg);
     color: #fff;
-    padding: 0.8rem 1.5rem; /* Larger padding for tags */
-    border-radius: 25px; /* More rounded */
+    padding: 0.8rem 1.5rem; /* Larger padding for skill tags */
+    border-radius: var(--skill-tag-border-radius); /* Pill shape */
     font-weight: bold;
-    font-size: 1rem; /* Larger font */
+    font-size: 1rem; /* Larger font for tags */
     transition: background-color 0.3s ease;
-    cursor: default; /* Indicate it's not clickable */
-    box-shadow: 0 2px 5px rgba(147, 112, 218, 0.5); /* Purple shadow for tags */
+    cursor: default; /* Indicate it's not interactive */
+    box-shadow: 0 2px 5px rgba(147, 112, 218, 0.5); /* Subtle shadow for tags */
 }
 
 .skill-items span:hover {
-    background: #6a0dad; /* Vibrant Purple for hover */
-    box-shadow: 0 4px 10px rgba(106, 13, 173, 0.5); /* Stronger purple shadow */
+    background: var(--secondary-color);
+    box-shadow: 0 4px 10px rgba(106, 13, 173, 0.5); /* Stronger shadow on hover */
 }
 
-/* Placeholder for Icons - Add icon classes here if using Font Awesome or similar */
-/* .skill-items span.skill-icon::before { content: "\f007"; font-family: "Font Awesome 5 Free"; font-weight: 900; margin-right: 8px; } */
-
-
-/* Experience Section - Dynamically rendered */
+/* Experience Section Styling */
 #experience {
-    background: #1a1a2e; /* Dark background for this section */
+    background-color: var(--section-bg-color);
 }
 
 .experience-list {
-    max-width: 850px; /* Slightly wider container */
+    max-width: 850px; /* Slightly wider container for readability */
     margin: 0 auto;
-    text-align: left; /* Align text to the left for better readability of lists */
+    text-align: left; /* Align job details to the left */
 }
 
 .experience-item {
-    margin-bottom: 40px; /* More margin between items */
-    padding: 30px; /* More padding */
-    background: #16213e; /* Darker background for items */
-    border-radius: 12px; /* More rounded corners */
-    box-shadow: 0 8px 25px rgba(0,0,0,0.3); /* Stronger shadow */
+    margin-bottom: 40px; /* Space between experience entries */
+    padding: 30px;
+    background: var(--card-bg-color);
+    border-radius: var(--card-border-radius);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -263,154 +310,173 @@ section h2::after { /* Underline for section titles */
 
 .experience-item h3 {
     font-size: 2rem; /* Larger job titles */
-    color: #9370db; /* Medium Purple for job titles */
+    color: var(--primary-color);
     margin-bottom: 8px;
 }
 
 .experience-item .company-title {
-    font-size: 1.2rem; /* Larger company title */
+    font-size: 1.2rem;
     font-weight: bold;
-    color: #e0e0e0; /* Light grey for company title */
-    margin-bottom: 20px; /* More margin */
+    color: var(--light-text-color);
+    margin-bottom: 20px;
 }
 
 .experience-item ul {
-    list-style: disc; /* Use disc bullets for responsibilities */
-    padding-left: 30px; /* Indent the list */
+    list-style: disc; /* Disc bullets for responsibilities */
+    padding-left: 30px; /* Indentation for list items */
 }
 
 .experience-item ul li {
-    margin-bottom: 12px; /* More margin between list items */
-    color: #c0c0c0; /* Lighter grey for list items */
-    font-size: 1.1rem; /* Larger text */
+    margin-bottom: 12px;
+    color: var(--light-text-color);
+    font-size: 1.1rem;
 }
 
-/* Projects Section - Dynamically rendered */
+/* Projects Section Styling */
 #projects {
-    background: #1a1a2e; /* Default section background */
+    background-color: var(--section-bg-color);
 }
 
 .project-cards {
     display: grid;
+    /* Responsive grid for project cards, min 300px width */
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px; /* Larger gap */
+    gap: 30px; /* Space between project cards */
     max-width: 1100px;
     margin: 0 auto;
     text-align: left;
 }
 
 .card {
-    background: #16213e; /* Dark background for cards */
-    padding: 25px; /* More padding */
-    border-radius: 12px; /* More rounded corners */
-    box-shadow: 0 8px 25px rgba(0,0,0,0.3); /* Stronger shadow */
+    background: var(--card-bg-color);
+    padding: 25px;
+    border-radius: var(--card-border-radius);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     display: flex;
-    flex-direction: column;
+    flex-direction: column; /* Stack content vertically */
 }
 
 .card:hover {
-    transform: translateY(-8px); /* Lift effect */
-    box-shadow: 0 12px 30px rgba(0,0,0,0.4); /* Stronger shadow on hover */
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
 }
 
 .card h3 {
     margin-bottom: 1rem;
-    color: #9370db; /* Medium Purple for project titles */
-    font-size: 1.8rem; /* Larger project titles */
+    color: var(--primary-color);
+    font-size: 1.8rem;
 }
 
 .card p {
-    flex-grow: 1; /* Allows paragraph to take available space */
-    margin-bottom: 1.5rem; /* More margin */
-    color: #c0c0c0; /* Lighter grey for card text */
-    font-size: 1.1rem; /* Larger text */
+    flex-grow: 1; /* Allows description to take available space */
+    margin-bottom: 1.5rem;
+    color: var(--light-text-color);
+    font-size: 1.1rem;
 }
 
 .tech-stack {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 20px; /* Space below tech stack */
+    flex-wrap: wrap; /* Wrap tech badges if they overflow */
+    gap: 8px; /* Space between tech badges */
+    margin-bottom: 20px;
 }
 
 .tech-stack span {
-    background: #3a3f4a; /* Dark grey for tech stack badges */
-    color: #e0e0e0;
+    background: var(--tech-stack-bg);
+    color: var(--text-color);
     padding: 0.5rem 1rem;
-    border-radius: 20px;
+    border-radius: var(--tech-stack-border-radius);
     font-size: 0.85rem;
     font-weight: bold;
 }
 
 .btn-link {
     display: inline-block;
-    background: #6a0dad; /* Vibrant Purple for links */
+    background: var(--secondary-color);
     color: #fff;
-    padding: 0.7rem 1.4rem; /* Larger padding */
+    padding: 0.7rem 1.4rem;
     text-decoration: none;
-    border-radius: 8px; /* More rounded */
+    border-radius: var(--btn-border-radius);
     transition: background-color 0.3s ease, transform 0.3s ease;
-    margin-top: auto; /* Pushes link to the bottom */
-    font-size: 1rem; /* Larger font */
+    margin-top: auto; /* Push the link to the bottom of the card */
+    font-size: 1rem;
     font-weight: bold;
 }
 
 .btn-link:hover {
-    background: #9370db; /* Medium Purple for hover */
-    transform: translateY(-3px); /* Lift effect */
+    background: var(--primary-color);
+    transform: translateY(-3px);
 }
 
-/* Contact Section - Dynamically rendered */
+/* Contact Section Styling */
 #contact {
-    background: #16213e; /* Dark background */
+    background-color: var(--section-bg-color);
 }
 
 #contact p {
-    margin-bottom: 2.5rem; /* More margin */
-    font-size: 1.2rem; /* Larger text */
-    color: #c0c0c0; /* Lighter grey for paragraph text */
+    margin-bottom: 2.5rem;
+    font-size: 1.2rem;
+    color: var(--light-text-color);
 }
 
 .contact-links {
     display: flex;
     justify-content: center;
-    gap: 25px; /* Larger gap */
+    gap: 25px; /* Space between contact links */
 }
 
-.contact-links .btn-link {
-    background: #9370db; /* Medium Purple for contact buttons */
-}
-
-.contact-links .btn-link:hover {
-    background: #6a0dad; /* Vibrant Purple for hover */
-}
-
-/* Footer - Dynamically rendered */
+/* Footer Styling */
 footer {
-    background: #0d1117; /* Very dark for footer */
-    color: #a0a0a0; /* Muted text for footer */
+    background: var(--footer-bg-color);
+    color: var(--light-text-color); /* Muted text for footer */
     text-align: center;
-    padding: 2.5rem 0; /* More padding */
-    font-size: 1rem; /* Larger footer text */
+    padding: 2.5rem 0;
+    font-size: 1rem;
 }
 
-/* Animations - Applied to sections */
-/* Initial state: hidden */
-section {
+/* Animations - Applied to elements that should animate */
+/* Initial state: hidden and slightly off-screen */
+section, .card, .skill-category, .experience-item {
     opacity: 0;
-    transition: opacity 0.8s ease-out;
-    /* transform: translateY(20px); Optional: add a subtle slide-up effect */
+    transform: translateY(20px); /* Initial slide-up effect */
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
 }
 
-/* Visible state: when fade-in class is added */
-section.fade-in {
+/* Visible state: add 'fade-in' class via JavaScript */
+section.fade-in, .card.fade-in, .skill-category.fade-in, .experience-item.fade-in {
     opacity: 1;
-    /* transform: translateY(0); */
+    transform: translateY(0);
 }
 
-/* Responsive Design */
-@media (max-width: 992px) { /* Medium screens */
+/* Theme Toggle Button Styling */
+.theme-toggle-btn {
+    position: fixed; /* Fixed position relative to the viewport */
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%; /* Circular button */
+    cursor: pointer;
+    font-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    z-index: 1001; /* Ensure it's above other content */
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-3px);
+}
+
+/* Responsive Design Media Queries */
+@media (max-width: 992px) { /* Medium screens (e.g., Tablets) */
     .hero-content h1 { font-size: 3rem; }
     .hero-content .title { font-size: 1.5rem; }
     .hero-content p { font-size: 1.1rem; }
@@ -427,12 +493,12 @@ section.fade-in {
 
 @media (max-width: 768px) { /* Tablets */
     nav ul {
-        flex-direction: column;
+        flex-direction: column; /* Stack nav items vertically */
         align-items: center;
         padding-top: 1rem;
     }
     nav ul li { margin: 5px 0; }
-    nav .nav-brand { font-size: 1.3rem; }
+    .nav-brand { font-size: 1.3rem; }
 
     .hero-content h1 { font-size: 2.5rem; }
     .hero-content .title { font-size: 1.3rem; }
@@ -442,7 +508,7 @@ section.fade-in {
 
     section h2 { font-size: 2rem; }
 
-    /* Skills grid adjustments */
+    /* Skills grid adjusts to fewer columns */
     .skills-categories {
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
         gap: 20px;
@@ -452,7 +518,7 @@ section.fade-in {
     .skill-items span { font-size: 0.9rem; padding: 0.5rem 1rem; }
 
     .project-cards {
-        grid-template-columns: 1fr; /* Stack cards */
+        grid-template-columns: 1fr; /* Stack project cards vertically */
     }
     .card { padding: 20px; }
     .card h3 { font-size: 1.5rem; }
@@ -462,6 +528,13 @@ section.fade-in {
     .contact-links {
         flex-direction: column;
         align-items: center;
+    }
+    .theme-toggle-btn {
+        bottom: 20px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
     }
 }
 
@@ -475,7 +548,7 @@ section.fade-in {
     section { padding: 3rem 0; }
 
     .skills-categories {
-        grid-template-columns: 1fr; /* Single column for categories */
+        grid-template-columns: 1fr; /* Single column for skill categories */
     }
     .skill-category { padding: 15px; }
     .skill-category h3 { font-size: 1.4rem; }
@@ -495,4 +568,12 @@ section.fade-in {
     #contact p { font-size: 1.1rem; margin-bottom: 2rem; }
 
     footer { padding: 1.5rem 0; font-size: 0.9rem; }
+
+    .theme-toggle-btn {
+        bottom: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
 }

@@ -5,16 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ranveer Thakur - Portfolio</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Consider adding Font Awesome for icons if desired -->
-    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> -->
+    <!-- Font Awesome for icons - uncomment if you want to use them -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWldZrtJwW7M1iL+jN+p70T7173G9o4sH6f8jF7wS2rJdE8qg=" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
 
-    <!-- Navbar will be rendered dynamically by script.js -->
+    <!-- Navigation Bar (dynamically rendered) -->
     <nav id="navbar"></nav>
 
     <main>
-        <!-- Sections will be rendered dynamically by script.js -->
+        <!-- Sections will be dynamically rendered by script.js -->
         <section id="hero"></section>
         <section id="about"></section>
         <section id="skills"></section>
@@ -23,8 +23,13 @@
         <section id="contact"></section>
     </main>
 
-    <!-- Footer will be rendered dynamically by script.js -->
+    <!-- Footer (dynamically rendered) -->
     <footer id="footer"></footer>
+
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light mode">
+        <i class="fas fa-moon"></i> <!-- Icon for dark mode (moon) -->
+    </button>
 
     <script src="script.js"></script>
 </body>
