@@ -1,0 +1,498 @@
+/* Basic Reset & Body Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #e0e0e0; /* Light text for dark background */
+    background-color: #1a1a2e; /* Deep dark blue/purple background */
+    scroll-behavior: smooth; /* Enable smooth scrolling for anchor links */
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+    overflow: hidden; /* To contain floated elements */
+}
+
+/* Navbar - Dynamically rendered */
+nav {
+    background: #16213e; /* Slightly lighter dark for navbar */
+    padding: 1rem 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); /* Darker shadow */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav .nav-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #e0e0e0; /* Light text for brand */
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #e0e0e0; /* Light text for links */
+    font-weight: bold;
+    transition: color 0.3s ease;
+    cursor: pointer; /* Indicate clickability */
+}
+
+nav ul li a:hover {
+    color: #9370db; /* Medium Purple for hover */
+}
+
+/* Hero Section - Dynamically rendered */
+#hero {
+    background: #16213e; /* Dark background */
+    color: #e0e0e0;
+    min-height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    opacity: 0; /* Initial state for fade-in */
+    transition: opacity 0.8s ease-out; /* Fade-in transition */
+}
+
+#hero.fade-in {
+    opacity: 1; /* Visible state */
+}
+
+.hero-content h1 {
+    font-size: 3.5rem; /* Larger font for main title */
+    margin-bottom: 0.5rem;
+    color: #ffffff; /* White for main heading */
+}
+
+.hero-content .title {
+    font-size: 1.7rem; /* Larger subtitle */
+    margin-bottom: 1rem;
+    color: #c0c0c0; /* Lighter grey for subtitle */
+}
+
+.hero-content p {
+    font-size: 1.2rem; /* Larger text */
+    margin-bottom: 2rem;
+}
+
+.hero-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn {
+    display: inline-block;
+    background: #9370db; /* Medium Purple for buttons */
+    color: #fff;
+    padding: 0.9rem 1.8rem; /* Larger padding */
+    text-decoration: none;
+    border-radius: 8px; /* More rounded */
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem; /* Larger font for buttons */
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #6a0dad; /* Vibrant Purple for hover */
+    transform: translateY(-3px); /* Subtle lift effect */
+}
+
+.btn-secondary {
+    background: #282c34; /* Dark grey for secondary button */
+    color: #e0e0e0;
+}
+
+.btn-secondary:hover {
+    background: #3a3f4a; /* Slightly lighter dark grey on hover */
+}
+
+
+/* General Section Styling - Dynamically rendered */
+section {
+    padding: 5rem 0; /* More padding */
+    text-align: center;
+    opacity: 0; /* Initial state for fade-in */
+    transition: opacity 0.8s ease-out;
+}
+
+section.fade-in {
+    opacity: 1; /* Visible state */
+}
+
+section h2 {
+    font-size: 3rem; /* Larger section titles */
+    margin-bottom: 2.5rem; /* More margin */
+    color: #9370db; /* Medium Purple for section titles */
+    position: relative;
+    display: inline-block;
+}
+
+section h2::after { /* Underline for section titles */
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: #6a0dad; /* Vibrant Purple */
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+
+/* About Section - Dynamically rendered */
+#about .container {
+    max-width: 900px; /* Wider container for about text */
+}
+
+#about p {
+    font-size: 1.2rem; /* Larger paragraph text */
+    color: #c0c0c0; /* Lighter grey for paragraph text */
+}
+
+/* Skills Section - Dynamically rendered */
+#skills {
+    background: #16213e; /* Slightly lighter dark for this section */
+}
+
+.skills-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive grid for categories */
+    gap: 30px; /* Space between categories */
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.skill-category {
+    background: #1a1a2e; /* Darker background for each category */
+    padding: 30px; /* More padding */
+    border-radius: 12px; /* More rounded corners */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3); /* Stronger shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-category:hover {
+    transform: translateY(-8px); /* Lift effect */
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4); /* Stronger shadow on hover */
+}
+
+.skill-category h3 {
+    margin-bottom: 15px;
+    color: #ffffff; /* White for category titles */
+    font-size: 1.8rem; /* Larger category titles */
+    border-bottom: 3px solid #9370db; /* Medium Purple border */
+    padding-bottom: 8px;
+}
+
+.skill-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px; /* Space between skill tags */
+}
+
+.skill-items span {
+    background: #9370db; /* Medium Purple for skill tags */
+    color: #fff;
+    padding: 0.8rem 1.5rem; /* Larger padding for tags */
+    border-radius: 25px; /* More rounded */
+    font-weight: bold;
+    font-size: 1rem; /* Larger font */
+    transition: background-color 0.3s ease;
+    cursor: default; /* Indicate it's not clickable */
+    box-shadow: 0 2px 5px rgba(147, 112, 218, 0.5); /* Purple shadow for tags */
+}
+
+.skill-items span:hover {
+    background: #6a0dad; /* Vibrant Purple for hover */
+    box-shadow: 0 4px 10px rgba(106, 13, 173, 0.5); /* Stronger purple shadow */
+}
+
+/* Placeholder for Icons - Add icon classes here if using Font Awesome or similar */
+/* .skill-items span.skill-icon::before { content: "\f007"; font-family: "Font Awesome 5 Free"; font-weight: 900; margin-right: 8px; } */
+
+
+/* Experience Section - Dynamically rendered */
+#experience {
+    background: #1a1a2e; /* Dark background for this section */
+}
+
+.experience-list {
+    max-width: 850px; /* Slightly wider container */
+    margin: 0 auto;
+    text-align: left; /* Align text to the left for better readability of lists */
+}
+
+.experience-item {
+    margin-bottom: 40px; /* More margin between items */
+    padding: 30px; /* More padding */
+    background: #16213e; /* Darker background for items */
+    border-radius: 12px; /* More rounded corners */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3); /* Stronger shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.experience-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+}
+
+.experience-item h3 {
+    font-size: 2rem; /* Larger job titles */
+    color: #9370db; /* Medium Purple for job titles */
+    margin-bottom: 8px;
+}
+
+.experience-item .company-title {
+    font-size: 1.2rem; /* Larger company title */
+    font-weight: bold;
+    color: #e0e0e0; /* Light grey for company title */
+    margin-bottom: 20px; /* More margin */
+}
+
+.experience-item ul {
+    list-style: disc; /* Use disc bullets for responsibilities */
+    padding-left: 30px; /* Indent the list */
+}
+
+.experience-item ul li {
+    margin-bottom: 12px; /* More margin between list items */
+    color: #c0c0c0; /* Lighter grey for list items */
+    font-size: 1.1rem; /* Larger text */
+}
+
+/* Projects Section - Dynamically rendered */
+#projects {
+    background: #1a1a2e; /* Default section background */
+}
+
+.project-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px; /* Larger gap */
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.card {
+    background: #16213e; /* Dark background for cards */
+    padding: 25px; /* More padding */
+    border-radius: 12px; /* More rounded corners */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3); /* Stronger shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-8px); /* Lift effect */
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4); /* Stronger shadow on hover */
+}
+
+.card h3 {
+    margin-bottom: 1rem;
+    color: #9370db; /* Medium Purple for project titles */
+    font-size: 1.8rem; /* Larger project titles */
+}
+
+.card p {
+    flex-grow: 1; /* Allows paragraph to take available space */
+    margin-bottom: 1.5rem; /* More margin */
+    color: #c0c0c0; /* Lighter grey for card text */
+    font-size: 1.1rem; /* Larger text */
+}
+
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px; /* Space below tech stack */
+}
+
+.tech-stack span {
+    background: #3a3f4a; /* Dark grey for tech stack badges */
+    color: #e0e0e0;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.btn-link {
+    display: inline-block;
+    background: #6a0dad; /* Vibrant Purple for links */
+    color: #fff;
+    padding: 0.7rem 1.4rem; /* Larger padding */
+    text-decoration: none;
+    border-radius: 8px; /* More rounded */
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    margin-top: auto; /* Pushes link to the bottom */
+    font-size: 1rem; /* Larger font */
+    font-weight: bold;
+}
+
+.btn-link:hover {
+    background: #9370db; /* Medium Purple for hover */
+    transform: translateY(-3px); /* Lift effect */
+}
+
+/* Contact Section - Dynamically rendered */
+#contact {
+    background: #16213e; /* Dark background */
+}
+
+#contact p {
+    margin-bottom: 2.5rem; /* More margin */
+    font-size: 1.2rem; /* Larger text */
+    color: #c0c0c0; /* Lighter grey for paragraph text */
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px; /* Larger gap */
+}
+
+.contact-links .btn-link {
+    background: #9370db; /* Medium Purple for contact buttons */
+}
+
+.contact-links .btn-link:hover {
+    background: #6a0dad; /* Vibrant Purple for hover */
+}
+
+/* Footer - Dynamically rendered */
+footer {
+    background: #0d1117; /* Very dark for footer */
+    color: #a0a0a0; /* Muted text for footer */
+    text-align: center;
+    padding: 2.5rem 0; /* More padding */
+    font-size: 1rem; /* Larger footer text */
+}
+
+/* Animations - Applied to sections */
+/* Initial state: hidden */
+section {
+    opacity: 0;
+    transition: opacity 0.8s ease-out;
+    /* transform: translateY(20px); Optional: add a subtle slide-up effect */
+}
+
+/* Visible state: when fade-in class is added */
+section.fade-in {
+    opacity: 1;
+    /* transform: translateY(0); */
+}
+
+/* Responsive Design */
+@media (max-width: 992px) { /* Medium screens */
+    .hero-content h1 { font-size: 3rem; }
+    .hero-content .title { font-size: 1.5rem; }
+    .hero-content p { font-size: 1.1rem; }
+    .btn { padding: 0.8rem 1.5rem; font-size: 0.95rem; }
+    section h2 { font-size: 2.5rem; }
+    .experience-item h3 { font-size: 1.8rem; }
+    .experience-item .company-title { font-size: 1.1rem; }
+    .experience-item ul li { font-size: 1.05rem; }
+    .card h3 { font-size: 1.6rem; }
+    .card p { font-size: 1.1rem; }
+    .btn-link { padding: 0.6rem 1.2rem; font-size: 0.95rem; }
+    .skill-items span { font-size: 0.9rem; padding: 0.5rem 1rem; }
+}
+
+@media (max-width: 768px) { /* Tablets */
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        padding-top: 1rem;
+    }
+    nav ul li { margin: 5px 0; }
+    nav .nav-brand { font-size: 1.3rem; }
+
+    .hero-content h1 { font-size: 2.5rem; }
+    .hero-content .title { font-size: 1.3rem; }
+    .hero-content p { font-size: 1.1rem; }
+    .hero-links { flex-direction: column; align-items: center; gap: 10px; }
+    .btn { padding: 0.7rem 1.3rem; font-size: 0.9rem;}
+
+    section h2 { font-size: 2rem; }
+
+    /* Skills grid adjustments */
+    .skills-categories {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+    .skill-category { padding: 20px; }
+    .skill-category h3 { font-size: 1.5rem; }
+    .skill-items span { font-size: 0.9rem; padding: 0.5rem 1rem; }
+
+    .project-cards {
+        grid-template-columns: 1fr; /* Stack cards */
+    }
+    .card { padding: 20px; }
+    .card h3 { font-size: 1.5rem; }
+    .card p { font-size: 1.05rem; }
+    .btn-link { padding: 0.6rem 1.2rem; font-size: 0.9rem;}
+
+    .contact-links {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (max-width: 480px) { /* Mobile phones */
+    .hero-content h1 { font-size: 2rem; }
+    .hero-content .title { font-size: 1.2rem; }
+    .hero-content p { font-size: 1rem; }
+    .btn { padding: 0.6rem 1.1rem; font-size: 0.85rem;}
+
+    section h2 { font-size: 1.8rem; margin-bottom: 1.5rem; }
+    section { padding: 3rem 0; }
+
+    .skills-categories {
+        grid-template-columns: 1fr; /* Single column for categories */
+    }
+    .skill-category { padding: 15px; }
+    .skill-category h3 { font-size: 1.4rem; }
+    .skill-items span { font-size: 0.85rem; padding: 0.5rem 0.9rem;}
+
+    .experience-item { padding: 20px; margin-bottom: 25px; }
+    .experience-item h3 { font-size: 1.6rem; }
+    .experience-item .company-title { font-size: 1rem; }
+    .experience-item ul li { font-size: 1rem; }
+
+    .card { padding: 15px; }
+    .card h3 { font-size: 1.4rem; }
+    .card p { font-size: 1rem; }
+    .btn-link { padding: 0.5rem 1rem; font-size: 0.85rem;}
+
+    .contact-links { gap: 15px; }
+    #contact p { font-size: 1.1rem; margin-bottom: 2rem; }
+
+    footer { padding: 1.5rem 0; font-size: 0.9rem; }
+}
